@@ -1,287 +1,467 @@
-# ExpenseEase - Personal Expense Tracker
+# 💰 ExpenseEase – Personal Expense Tracker
 
-A full stack MERN web application to record income and expenses, search and filter transactions, and view charts and yearly reports. Built as a B.Tech IT final-year mini project.
+<p align="center">
+  A smart and secure way to manage your personal finances.
+</p>
 
-- **Frontend:** React.js (Vite), CSS3, Axios, Recharts, Lucide React
-- **Backend:** Node.js, Express.js
-- **Database:** MongoDB Atlas with Mongoose
-- **Auth:** JWT + password hashing with bcrypt (`bcryptjs`, the pure JavaScript bcrypt implementation, so it installs without a C++ compiler)
-- **Currency:** Indian Rupees (₹)
+<p align="center">
+  A Full-Stack MERN Application | B.Tech IT Final-Year Mini Project
+</p>
 
----
-
-## 1. Features
-
-- Register and log in (passwords are hashed, never stored as plain text)
-- Add, edit and delete income and expense transactions
-- Transaction history with **search**, **type / category filter** and **date range filter**
-- Dashboard: total balance, income, expenses, transaction count, recent transactions, income vs expense pie chart, monthly expense chart
-- Reports page: month-by-month income vs expense for any year, category breakdown, top spending category
-- Every user sees **only their own** records (enforced on the server)
-- Loading indicators, empty states, form validation, success / error messages
-- Responsive layout with a sidebar that becomes a slide-in menu on phones
+<p align="center">
+  ![React](https://img.shields.io/badge/React-18+-61DAFB?logo=react&logoColor=black)
+  ![Node.js](https://img.shields.io/badge/Node.js-Backend-339933?logo=node.js&logoColor=white)
+  ![Express](https://img.shields.io/badge/Express.js-Framework-black?logo=express)
+  ![MongoDB](https://img.shields.io/badge/MongoDB-Database-47A248?logo=mongodb&logoColor=white)
+  ![License](https://img.shields.io/badge/License-MIT-blue)
+</p>
 
 ---
 
-## 2. Folder structure
+## 📌 About the Project
 
-```
+**ExpenseEase** is a full-stack personal expense tracking web application built using the MERN stack (MongoDB, Express.js, React.js, and Node.js).
+
+It helps users manage their personal finances by recording income and expenses, tracking spending habits, analyzing financial data through interactive charts, and generating yearly financial reports.
+
+The application provides a secure authentication system, user-specific transaction management, and a responsive interface that works across desktop and mobile devices.
+
+**Project Type:** B.Tech IT Final-Year Mini Project  
+**Currency:** Indian Rupees (₹)  
+**Architecture:** MERN Stack
+
+## ✨ Key Features
+
+### 🔐 Authentication & Security
+- User registration and login.
+- JWT-based authentication.
+- Password hashing using bcryptjs.
+- Protected API routes.
+- User-specific transaction access.
+
+### 💸 Transaction Management
+- Add income and expense transactions.
+- Edit and delete transactions.
+- Categorize financial records.
+- Search transactions.
+- Filter by type, category, and date range.
+
+### 📊 Interactive Dashboard
+- Total balance overview.
+- Total income and expenses.
+- Transaction count.
+- Recent transactions.
+- Income vs. expense pie chart.
+- Monthly expense chart.
+
+### 📈 Financial Reports
+- Yearly financial reports.
+- Month-by-month income and expense analysis.
+- Category-wise expense breakdown.
+- Identification of top spending categories.
+
+### 📱 User Experience
+- Responsive dashboard.
+- Mobile-friendly slide-in sidebar.
+- Loading indicators.
+- Empty states.
+- Form validation.
+- Success and error notifications.
+
+## 🛠️ Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React.js, Vite, CSS3 |
+| API Communication | Axios |
+| Charts | Recharts |
+| Icons | Lucide React |
+| Backend | Node.js, Express.js |
+| Database | MongoDB Atlas |
+| ODM | Mongoose |
+| Authentication | JWT |
+| Password Security | bcryptjs |
+| Version Control | Git & GitHub |
+| Frontend Deployment | Vercel |
+| Backend Deployment | Render |
+
+## 📂 Project Structure
+
+```text
 ExpenseEase/
+│
 ├── backend/
-│   ├── config/db.js                      MongoDB connection
-│   ├── models/User.js, Transaction.js    Mongoose schemas
-│   ├── controllers/                      Business logic (auth, transactions)
-│   ├── routes/                           URL -> controller mapping
-│   ├── middleware/                       protect (JWT), ownership check, error handler
-│   ├── utils/                            validators, constants, token helper, demo seeder
-│   ├── server.js                         App entry point
+│   ├── config/
+│   │   └── db.js
+│   ├── controllers/
+│   │   ├── authController.js
+│   │   └── transactionController.js
+│   ├── middleware/
+│   ├── models/
+│   │   ├── User.js
+│   │   └── Transaction.js
+│   ├── routes/
+│   ├── utils/
+│   ├── server.js
 │   ├── package.json
 │   └── .env.example
+│
 ├── frontend/
-│   ├── public/favicon.svg
+│   ├── public/
 │   ├── src/
-│   │   ├── components/                   Layout, forms, modal, loader, cards
-│   │   ├── pages/                        9 pages + NotFound
-│   │   ├── context/                      AuthContext, ToastContext
-│   │   ├── services/                     Axios instance + API functions
-│   │   ├── hooks/                        useDebounce
-│   │   ├── utils/                        constants and formatting helpers
-│   │   ├── App.jsx, main.jsx, index.css
-│   ├── index.html, vite.config.js, vercel.json
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── hooks/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── utils/
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── index.css
 │   ├── package.json
-│   └── .env.example
-├── docs/                                 College report, PPT outline, viva Q&A, test cases
-├── README.md
-└── .gitignore
+│   ├── vite.config.js
+│   └── vercel.json
+│
+├── docs/
+│   ├── Project_Report.md
+│   ├── PPT_Outline.md
+│   ├── Test_Cases.md
+│   └── Viva_Questions.md
+│
+├── .gitignore
+└── README.md
 ```
 
----
+## ⚙️ Installation & Setup
 
-## 3. Run it on your computer
+### Prerequisites
 
-### Requirements
-- Node.js 18 or newer (`node --version`)
-- A free MongoDB Atlas account
-- Git (optional, for GitHub)
+Make sure you have installed:
 
-### Step 1 - Create the database (MongoDB Atlas)
-1. Sign up at https://www.mongodb.com/atlas and create a **free (M0) cluster**.
-2. **Database Access** -> *Add New Database User* -> choose a username and password (avoid special characters like `@` or `#` in the password, or URL-encode them). Remember both.
-3. **Network Access** -> *Add IP Address* -> for development choose **Allow access from anywhere** (`0.0.0.0/0`). (Render needs this too, because its IP changes.)
-4. **Database** -> *Connect* -> *Drivers* -> copy the connection string. It looks like:
-   `mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority`
-5. Put the database name `expenseease` before the `?`:
-   `mongodb+srv://myuser:mypass@cluster0.xxxxx.mongodb.net/expenseease?retryWrites=true&w=majority`
+- Node.js 18 or newer
+- npm
+- MongoDB Atlas account
+- Git (optional)
 
-### Step 2 - Start the backend
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/shretarai7/ExpenseEase.git
+
+cd ExpenseEase
+```
+
+### 2. Configure MongoDB Atlas
+
+1. Create a free MongoDB Atlas account.
+2. Create an M0 free cluster.
+3. Open Database Access and create a database user.
+4. Configure Network Access.
+5. Open Connect → Drivers and copy the MongoDB connection string.
+6. Add the database name `expenseease` to the connection string.
+
+Example:
+
+```env
+mongodb+srv://username:password@cluster0.example.mongodb.net/expenseease?retryWrites=true&w=majority
+```
+
+For development, you can allow access from `0.0.0.0/0`. Use strong database credentials and understand that this permits connections from any IP; use more restrictive network controls where practical.
+
+### 3. Setup Backend
+
 ```bash
 cd backend
 npm install
-cp .env.example .env        # Windows: copy .env.example .env
 ```
-Open `backend/.env` and fill in:
+
+Create a `.env` file inside the backend folder.
+
+Copy the example configuration:
+
+```bash
+# Windows PowerShell
+Copy-Item .env.example .env
 ```
+
+Configure the environment variables:
+
+```env
 PORT=5000
-MONGO_URI=<your Atlas connection string from Step 1>
-JWT_SECRET=<a long random text>
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_long_random_secret
 JWT_EXPIRES_IN=7d
 CLIENT_URL=http://localhost:5173
 ```
-Generate a secret with: `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`
+
+Generate a secure JWT secret:
 
 ```bash
-npm run dev      # auto-restarts on changes (uses nodemon)
-# or
+node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+```
+
+Start the backend:
+
+```bash
+npm run dev
+```
+
+Or:
+
+```bash
 npm start
 ```
-You should see:
-```
-MongoDB connected: cluster0-shard-00-00.xxxxx.mongodb.net
+
+Expected output:
+
+```text
+MongoDB connected successfully
 Server running on port 5000
 ```
-Open http://localhost:5000 - you should see `{"success":true,"message":"ExpenseEase API is running."}`.
 
-### Step 3 - Start the frontend (new terminal)
+Backend API:
+
+`http://localhost:5000`
+
+### 4. Setup Frontend
+
+Open another terminal:
+
 ```bash
 cd frontend
 npm install
-cp .env.example .env        # Windows: copy .env.example .env
+```
+
+Create the frontend `.env` file:
+
+```bash
+# Windows PowerShell
+Copy-Item .env.example .env
+```
+
+Add:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+Start the frontend:
+
+```bash
 npm run dev
 ```
-`frontend/.env` must contain `VITE_API_URL=http://localhost:5000/api` (the port must match the backend's `PORT`).
-Open http://localhost:5173.
 
-### Step 4 (optional) - Demo data
-```bash
-cd backend
-npm run seed            # creates demo@expenseease.com / Demo@123 with ~5 months of transactions
-npm run seed:destroy    # removes the demo user and its data again
+Open your browser:
+
+**http://localhost:5173**
+
+Congratulations! ExpenseEase should now be running locally.
+
+## 🔌 API Documentation
+
+Base URL:
+
+```text
+http://localhost:5000/api
 ```
-The seeder is separate from the app. The dashboard never shows fake data on its own.
 
----
+Protected endpoints require:
 
-## 4. API reference
+```http
+Authorization: Bearer <your_jwt_token>
+```
 
-Base URL: `http://localhost:5000/api`
-Protected routes need the header `Authorization: Bearer <token>`.
+### Authentication APIs
 
-| Method | Endpoint | Auth | Description |
-|---|---|---|---|
-| POST | `/auth/register` | No | Create account. Body: `name`, `email`, `password` |
-| POST | `/auth/login` | No | Log in. Body: `email`, `password`. Returns `token` and `user` |
-| GET | `/auth/me` | Yes | Current user |
-| POST | `/transactions` | Yes | Add a transaction |
-| GET | `/transactions` | Yes | List own transactions. Query: `search`, `type`, `category`, `startDate`, `endDate` |
-| GET | `/transactions/:id` | Yes | One transaction (own only) |
-| PUT | `/transactions/:id` | Yes | Update a transaction (own only) |
-| DELETE | `/transactions/:id` | Yes | Delete a transaction (own only) |
-| GET | `/transactions/summary` | Yes | Totals, recent 5, last 6 months of expenses |
-| GET | `/transactions/reports?year=2026` | Yes | Monthly and category report for a year |
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/auth/register` | Register a user |
+| POST | `/auth/login` | Login user |
+| GET | `/auth/me` | Get current user |
 
-Transaction body:
+### Transaction APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/transactions` | Add transaction |
+| GET | `/transactions` | Get user transactions |
+| GET | `/transactions/:id` | Get transaction by ID |
+| PUT | `/transactions/:id` | Update transaction |
+| DELETE | `/transactions/:id` | Delete transaction |
+| GET | `/transactions/summary` | Dashboard summary |
+| GET | `/transactions/reports?year=2026` | Yearly reports |
+
+### Example Transaction Request
+
 ```json
 {
   "title": "Lunch at canteen",
-  "amount": 120.5,
+  "amount": 120.50,
   "type": "expense",
   "category": "Food",
-  "description": "optional note",
+  "description": "Lunch expense",
   "date": "2026-12-12"
 }
 ```
-Categories - **income:** Salary, Business, Freelancing, Scholarship, Other. **expense:** Food, Travel, Education, Shopping, Entertainment, Bills, Healthcare, Other.
 
-Errors always look like `{ "success": false, "message": "..." }` (plus an `errors` array for field errors).
+### Available Categories
 
----
+**Income**
+- Salary
+- Business
+- Freelancing
+- Scholarship
+- Other
 
-## 5. Test the API with Postman
+**Expenses**
+- Food
+- Travel
+- Education
+- Shopping
+- Entertainment
+- Bills
+- Healthcare
+- Other
 
-1. **Register** - `POST http://localhost:5000/api/auth/register`, Body -> raw -> JSON:
-   ```json
-   { "name": "Test User", "email": "test@example.com", "password": "secret123" }
-   ```
-   (Or use **login** with the demo user after running the seeder.)
-2. **Login** - `POST http://localhost:5000/api/auth/login`:
-   ```json
-   { "email": "test@example.com", "password": "secret123" }
-   ```
-   Copy the `token` from the response.
-3. In every next request open **Authorization** -> type **Bearer Token** -> paste the token.
-4. **Add data** - `POST http://localhost:5000/api/transactions` with the transaction JSON shown above.
-5. **Read** - `GET http://localhost:5000/api/transactions`, `GET .../transactions/summary`, `GET .../transactions/reports`.
-6. **Update / Delete** - `PUT` / `DELETE http://localhost:5000/api/transactions/<id>` (use an `_id` from the list response).
+## 🧪 Testing
 
-Tip: in Postman, add a collection variable `baseUrl` = `http://localhost:5000/api` and a variable `token`, then use `{{baseUrl}}` and `{{token}}`.
+You can test the backend APIs using Postman.
 
----
+Suggested test cases:
 
-## 5a. Common problems
+1. Register a new user.
+2. Login and receive a JWT token.
+3. Add an income transaction.
+4. Add an expense transaction.
+5. Retrieve all transactions.
+6. Update a transaction.
+7. Delete a transaction.
+8. Verify dashboard calculations.
+9. Test search and filters.
+10. Verify that users cannot access another user's transactions.
 
-| Problem | Reason and fix |
+Detailed test cases are available in:
+
+`docs/Test_Cases.md`
+
+## 🚀 Deployment Guide
+
+ExpenseEase can be deployed using the following services:
+
+| Component | Platform |
 |---|---|
-| Browser shows `ERR_CONNECTION_REFUSED` / "Network Error" | The backend is not running, or the frontend points to the wrong port. Start the backend and make sure `VITE_API_URL` uses the same port as `PORT`. Restart `npm run dev` after editing `.env`. |
-| `MongoDB connection failed` | Wrong `MONGO_URI`, wrong password, or your IP is not allowed in Atlas -> Network Access. |
-| `JWT_SECRET is missing` | You did not create `backend/.env`. |
-| CORS error in the browser console | `CLIENT_URL` in the backend does not match the frontend address exactly (no trailing slash). |
-| After deploying, the site calls `localhost` | `VITE_API_URL` was not set in Vercel before building. Set it and **redeploy**. |
-| Render backend answers slowly on the first request | Free Render services sleep after inactivity. Open the API URL once before your demo. |
+| Source Code | GitHub |
+| Database | MongoDB Atlas |
+| Backend | Render |
+| Frontend | Vercel |
+
+### Backend Deployment – Render
+
+1. Visit https://render.com
+2. Connect your GitHub account.
+3. Import the ExpenseEase repository.
+4. Select `backend` as the Root Directory.
+5. Configure:
+
+```text
+Build Command: npm install
+Start Command: npm start
+```
+
+6. Add environment variables:
+
+```env
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_production_secret
+JWT_EXPIRES_IN=7d
+CLIENT_URL=your_vercel_frontend_url
+```
+
+7. Deploy the backend.
+
+### Frontend Deployment – Vercel
+
+1. Visit https://vercel.com
+2. Import the ExpenseEase GitHub repository.
+3. Select `frontend` as the Root Directory.
+4. Configure:
+
+```text
+Framework: Vite
+Build Command: npm run build
+Output Directory: dist
+```
+
+5. Add the environment variable:
+
+```env
+VITE_API_URL=https://your-backend-url.onrender.com/api
+```
+
+6. Deploy the frontend.
+
+### Configure CORS
+
+After frontend deployment, update `CLIENT_URL` in Render with your actual Vercel URL.
+
+Redeploy the backend if required.
+
+## 🔒 Security Features
+
+- Passwords are hashed using bcryptjs.
+- JWT-based authentication.
+- Protected backend routes.
+- User-specific database queries.
+- Transaction ownership verification.
+- Server-side input validation.
+- Environment variables for sensitive credentials.
+- Centralized error handling.
+- CORS configuration.
+
+**Security Note:** Never upload `.env` files, database passwords, JWT secrets, or other private credentials to GitHub.
+
+## 🔮 Future Enhancements
+
+- Monthly budget planning.
+- Spending limit notifications.
+- Export reports to PDF and Excel.
+- Email notifications.
+- Forgot password functionality.
+- Dark mode.
+- Recurring transactions.
+- Advanced financial analytics.
+
+## 📚 Project Documentation
+
+Academic documentation is available in the `docs/` folder.
+
+| File | Description |
+|---|---|
+| `Project_Report.md` | Complete project report |
+| `PPT_Outline.md` | Presentation outline |
+| `Viva_Questions.md` | Viva questions and answers |
+| `Test_Cases.md` | Software testing documentation |
+
+## 👩‍💻 Author
+
+**Shreta Rai**
+
+B.Tech – Information Technology
+
+Project: ExpenseEase – Personal Expense Tracker
+
+GitHub: [@shretarai7](https://github.com/shretarai7)
+
+## 📄 License
+
+This project is licensed under the MIT License.
 
 ---
 
-## 6. Deployment
+<p align="center">
+  ⭐ If you find ExpenseEase useful, consider giving this repository a star!
+</p>
 
-Deploy in this order: **GitHub -> MongoDB Atlas -> Render (backend) -> Vercel (frontend) -> update CORS**.
-
-### 6.1 Upload the project to GitHub
-```bash
-cd ExpenseEase
-git init
-git add .
-git status          # make sure .env files are NOT listed (only .env.example)
-git commit -m "ExpenseEase: initial commit"
-git branch -M main
-```
-Create an empty repository on https://github.com/new (no README), then:
-```bash
-git remote add origin https://github.com/<your-username>/expenseease.git
-git push -u origin main
-```
-The root `.gitignore` already excludes `node_modules` and `.env`. **Never push real secrets.**
-
-### 6.2 Database - MongoDB Atlas
-Already created in Section 3. For production make sure Network Access allows `0.0.0.0/0` (Render's outgoing IP is not fixed).
-
-### 6.3 Backend - Render
-1. https://render.com -> **New** -> **Web Service** -> connect your GitHub repository.
-2. Settings:
-   - **Root Directory:** `backend`
-   - **Runtime:** Node
-   - **Build Command:** `npm install`
-   - **Start Command:** `npm start`
-   - **Instance type:** Free
-3. **Environment Variables:**
-
-   | Key | Value |
-   |---|---|
-   | `MONGO_URI` | your Atlas connection string |
-   | `JWT_SECRET` | a long random secret (not the same as local if you can avoid it) |
-   | `JWT_EXPIRES_IN` | `7d` |
-   | `CLIENT_URL` | `https://your-app.vercel.app` (set after step 6.4, then redeploy) |
-
-   Do not set `PORT` - Render provides it.
-4. Deploy. Your API URL will be like `https://expenseease-api.onrender.com`. Open it - you should see the "API is running" message.
-
-### 6.4 Frontend - Vercel
-1. https://vercel.com -> **Add New** -> **Project** -> import the same GitHub repository.
-2. Settings:
-   - **Root Directory:** `frontend`
-   - **Framework Preset:** Vite
-   - **Build Command:** `npm run build`
-   - **Output Directory:** `dist`
-3. **Environment Variable:** `VITE_API_URL` = `https://expenseease-api.onrender.com/api` (note the `/api` at the end).
-4. Deploy. `frontend/vercel.json` makes page refreshes work for routes like `/dashboard`.
-
-Alternative with the CLI:
-```bash
-npm i -g vercel
-cd frontend
-vercel          # first deploy (preview)
-vercel --prod   # production deploy
-```
-
-### 6.5 Connect them (CORS)
-1. Copy your Vercel address, e.g. `https://expenseease.vercel.app` (no trailing slash).
-2. In Render -> your service -> **Environment** -> set `CLIENT_URL` to that address -> save (Render redeploys).
-3. Several addresses are allowed with commas: `https://expenseease.vercel.app,http://localhost:5173`.
-
-### 6.6 Test the live application
-1. Open the Render API URL once (wakes it up).
-2. Open the Vercel URL -> **Register** a new account.
-3. Add an income and an expense -> check the dashboard totals and charts.
-4. Edit and delete a transaction; try search and filters.
-5. Log out, register a second account and confirm it does **not** see the first account's data.
-6. In MongoDB Atlas -> Browse Collections, check `users` (password is a long `$2a$...` hash) and `transactions`.
-
----
-
-## 7. Security summary
-
-- Passwords hashed with bcrypt (salt rounds 10); the hash is never returned by the API (`select: false` + `toJSON` filter).
-- JWT sent as a Bearer token; the `protect` middleware verifies it on every transaction route.
-- Every transaction query includes the logged-in `userId`; a second middleware answers "not found" for other users' ids.
-- Input validated on the client and again on the server; Mongoose schema rules are a third layer.
-- Secrets live only in environment variables; `.env` is git-ignored.
-- CORS only allows the frontend addresses listed in `CLIENT_URL`.
-- Error responses never include stack traces or internal details.
-
-Not included (listed as future scope): rate limiting, refresh tokens, email verification, password reset.
-
----
-
-## 8. Notes
-
-- Dates are stored and displayed as calendar dates in UTC, so a transaction dated 12 Dec always shows 12 Dec regardless of time zone.
-- Reports and the dashboard monthly chart group by UTC month for the same reason.
-- The Profile page shows account details and activity statistics, and offers logout (editing profile details is outside the required scope).
+<p align="center">
+  Built with ❤️ using the MERN Stack
+</p>
