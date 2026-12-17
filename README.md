@@ -1,4 +1,5 @@
 # 💰 ExpenseEase – Personal Expense Tracker
+[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Open_App-black?style=for-the-badge)](https://expense-ease-hazel.vercel.app)
 
 <p align="center">
   A smart and secure way to manage your personal finances.
